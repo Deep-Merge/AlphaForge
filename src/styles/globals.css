@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0a1220;
+  --bg-elevated: #111b2e;
+  --bg-panel: #162238;
+  --bg-soft: #1a2840;
+  --ink: #f2f6fc;
+  --ink-muted: #9aabc4;
+  --ink-faint: #6b7d99;
+  --accent: #3ecfbe;
+  --accent-warm: #d4a574;
+  --gain: #3dd68c;
+  --loss: #f07178;
+  --warn: #e8b84a;
+  --info: #6ba3e8;
+  --border: rgba(168, 190, 220, 0.14);
+  --border-strong: rgba(168, 190, 220, 0.26);
+  --surface-shine: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.02) 40%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 90% 60% at 10% -10%, rgba(62, 207, 190, 0.14), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 95% 5%, rgba(212, 165, 116, 0.1), transparent 50%),
+    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(62, 120, 200, 0.1), transparent 55%),
+    linear-gradient(180deg, #0c1526 0%, #0a1220 45%, #08101c 100%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font-plex-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  border-color: var(--border);
+}
+
+::selection {
+  background: rgba(62, 207, 190, 0.28);
+  color: var(--ink);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(154, 171, 196, 0.28);
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(154, 171, 196, 0.45);
+}
+
+@layer components {
+  .surface-panel {
+    background:
+      var(--surface-shine),
+      linear-gradient(180deg, rgba(28, 42, 66, 0.92) 0%, rgba(18, 30, 50, 0.96) 100%);
+    border: 1px solid var(--border);
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.04) inset,
+      0 12px 32px rgba(4, 10, 24, 0.35);
+  }
+
+  .surface-kpi {
+    background:
+      linear-gradient(160deg, rgba(255, 255, 255, 0.05) 0%, transparent 50%),
+      linear-gradient(180deg, #1a2a42 0%, #152338 100%);
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+  }
+
+  .app-canvas {
+    background:
+      radial-gradient(ellipse 50% 40% at 0% 0%, rgba(62, 207, 190, 0.06), transparent 60%),
+      transparent;
+  }
+}
+
+@layer utilities {
+  .text-gain {
+    color: var(--gain);
+  }
+  .text-loss {
+    color: var(--loss);
+  }
+  .font-tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
